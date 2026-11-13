@@ -1,0 +1,154 @@
+{
+  "sites": [
+    {
+      "site": "hackernews",
+      "url": "https://news.ycombinator.com/",
+      "colours": "#f6f6ef 58%, #ffffff 15%, #828282 11%, #000000 9%, #767676 5%, #ff6600 2%",
+      "roles": {
+        "accent": "#ff6600",
+        "background": "#f6f6ef",
+        "surface": "#ffffff",
+        "text": "#828282"
+      },
+      "fonts": "Verdana (400/700; 13/11/9px)",
+      "check_dominant_pixel": "rgb(248,248,240) covers 60% of the screenshot",
+      "check_background_matches": true,
+      "check_heading_font": "no h1/h2",
+      "check_heading_found": true,
+      "check_body_font": "Verdana 400 13.3333px",
+      "check_body_found": true,
+      "click_copies_colour": true,
+      "click_copies_font": true
+    },
+    {
+      "site": "stripe",
+      "url": "https://stripe.com/",
+      "colours": "#ffffff 67%, #50617a 11%, #061b31 7%, #64748d 5%, #533afd 5%, #839bc8 1%, #a3b5d6 1%, #0a2540 0%",
+      "roles": {
+        "accent": "#533afd",
+        "background": "#ffffff",
+        "text": "#061b31"
+      },
+      "fonts": "sohne-var (300/400/500; 56/48/32/26/22px)",
+      "check_dominant_pixel": "rgb(256,256,256) covers 52% of the screenshot",
+      "check_background_matches": true,
+      "check_heading_font": "sohne-var 300 48px",
+      "check_heading_found": true,
+      "check_body_font": "sohne-var 300 14px",
+      "check_body_found": true,
+      "click_copies_colour": true,
+      "click_copies_font": true
+    },
+    {
+      "site": "linear",
+      "url": "https://linear.app/",
+      "colours": "#08090a 71%, #d0d6e0 7%, #e4f222 7%, #8a8f98 6%, #62666d 2%, #f7f8f8 2%, #23252a 2%, #e5e5e6 1%, #2e2e32 1%, #f7bf8b 1%",
+      "roles": {
+        "accent": "#e4f222",
+        "background": "#08090a",
+        "text": "#d0d6e0"
+      },
+      "fonts": "Inter Variable (300/400/500/600; 64/48/40/32/24px) · Berkeley Mono (400; 14/12px)",
+      "check_dominant_pixel": "rgb(8,8,8) covers 60% of the screenshot",
+      "check_background_matches": true,
+      "check_heading_font": "Inter Variable 510 64px",
+      "check_heading_found": true,
+      "check_body_font": "Inter Variable 400 16px",
+      "check_body_found": true,
+      "click_copies_colour": true,
+      "click_copies_font": true
+    },
+    {
+      "site": "github",
+      "url": "https://github.com/features/copilot",
+      "colours": "#000000 62%, #a4aea6 14%, #08872b 7%, #262c28 7%, #ffffff 5%, #a2daff 2%, #090d0a 1%, #191f1b 1%, #1f6feb 1%, #353d37 1%",
+      "roles": {
+        "accent": "#08872b",
+        "background": "#000000",
+        "surface": "#262c28",
+        "text": "#a4aea6"
+      },
+      "fonts": "Mona Sans (300/400/500/600; 56/48/34/28/24px) · Mona Sans Mono (400/500; 14/12/11px)",
+      "check_dominant_pixel": "rgb(0,0,0) covers 44% of the screenshot",
+      "check_background_matches": true,
+      "check_heading_font": "Mona Sans VF 600 24px",
+      "check_heading_found": true,
+      "check_body_font": "Mona Sans 400 16px",
+      "check_body_found": true,
+      "click_copies_colour": true,
+      "click_copies_font": true
+    },
+    {
+      "site": "bill-book",
+      "url": "https://bill-book-jade.vercel.app/",
+      "colours": "#f4f3f1 51%, #1f1a17 19%, #ffffff 18%, #b3261e 6%, #6d645d 3%, #ddd7d0 2%, #e4dfd9 1%, #8f1d17 0%",
+      "roles": {
+        "accent": "#b3261e",
+        "background": "#f4f3f1",
+        "surface": "#ffffff",
+        "text": "#1f1a17"
+      },
+      "fonts": "Inter Tight Variable (400/500/600; 16/15/14/12/11px) · Bricolage Grotesque Variable (600; 28/19px)",
+      "check_dominant_pixel": "rgb(248,240,240) covers 69% of the screenshot",
+      "check_background_matches": true,
+      "check_heading_font": "Bricolage Grotesque Variable 600 28px",
+      "check_heading_found": true,
+      "check_body_font": "Inter Tight Variable 400 16px",
+      "check_body_found": true,
+      "click_copies_colour": true,
+      "click_copies_font": true
+    }
+  ],
+  "restart": {
+    "kitsAfterRestart": [
+      "Bill Book (mine)",
+      "Github",
+      "Linear",
+      "Stripe",
+      "Hackernews"
+    ],
+    "survived": true
+  },
+  "pasted": [
+    {
+      "kit": "Bill Book (mine)",
+      "background": true,
+      "text": true,
+      "bodyFont": true,
+      "headingFont": true,
+      "button": true
+    },
+    {
+      "kit": "Github",
+      "background": true,
+      "text": true,
+      "bodyFont": true,
+      "headingFont": true,
+      "button": true
+    },
+    {
+      "kit": "Linear",
+      "background": true,
+      "text": true,
+      "bodyFont": true,
+      "headingFont": true,
+      "button": true
+    },
+    {
+      "kit": "Stripe",
+      "background": true,
+      "text": true,
+      "bodyFont": true,
+      "headingFont": true,
+      "button": true
+    },
+    {
+      "kit": "Hackernews",
+      "background": true,
+      "text": true,
+      "bodyFont": true,
+      "headingFont": true,
+      "button": true
+    }
+  ]
+}

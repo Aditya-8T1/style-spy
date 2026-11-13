@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Style Spy kit tester</title>
+<meta name="description" content="Paste a Style Spy kit and watch a plain page take on its colours and fonts.">
+<link rel="icon" href="icon.png">
+<style>
+  :root { --ink: #16151a; --muted: #6f6b78; --line: #e4e1ea; --wash: #f4f3f7; --accent: #e8590c; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { margin: 0; background: var(--wash); color: var(--ink); font: 14px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; display: flex; flex-direction: column; }
+  header { display: flex; align-items: center; gap: 12px; padding: 14px 20px; background: #fff; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+  header img { width: 34px; height: 34px; }
+  header h1 { margin: 0; font-size: 18px; }
+  header p { margin: 0; color: var(--muted); font-size: 13px; }
+  .examples { margin-left: auto; display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .examples span { color: var(--muted); font-size: 12.5px; margin-right: 2px; }
+  button { font: inherit; font-size: 12.5px; font-weight: 600; border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 999px; padding: 5px 12px; cursor: pointer; }
+  button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+  main { flex: 1; display: grid; grid-template-columns: minmax(300px, 0.8fr) 1.2fr; min-height: 0; }
+  .paste { display: flex; flex-direction: column; border-right: 1px solid var(--line); background: #fff; min-height: 0; }
+  .paste label { padding: 12px 16px 6px; font-weight: 600; display: flex; justify-content: space-between; }
+  .paste label small { font-weight: 400; color: var(--muted); }
+  textarea { flex: 1; margin: 0 16px 16px; border: 1px solid var(--line); border-radius: 10px; padding: 12px; font: 12px/1.5 ui-monospace, "SF Mono", Consolas, monospace; resize: none; background: #fbfbfd; color: var(--ink); min-height: 200px; }
+  textarea:focus { outline: 2px solid var(--accent); border-color: transparent; }
+  .view { padding: 16px; min-height: 0; display: flex; flex-direction: column; gap: 8px; }
+  .view p { margin: 0; color: var(--muted); font-size: 12.5px; }
+  iframe { flex: 1; width: 100%; border: 1px solid var(--line); border-radius: 12px; background: #fff; min-height: 420px; }
+  footer { padding: 10px 20px; color: var(--muted); font-size: 12px; background: #fff; border-top: 1px solid var(--line); }
+  @media (max-width: 820px) { main { grid-template-columns: 1fr; } .paste { border-right: 0; border-bottom: 1px solid var(--line); } textarea { min-height: 220px; } .examples { margin-left: 0; } }
+</style>
+</head>
+<body>
+<header>
+  <img src="icon.png" alt="">
+  <div>
+    <h1>Style Spy kit tester</h1>
+    <p>Paste a kit from the extension. The page on the right has no styles of its own.</p>
+  </div>
+  <div class="examples" id="examples"><span>Try a saved kit:</span></div>
+</header>
+<main>
+  <section class="paste">
+    <label for="css">Kit CSS <small>edit it and the preview updates</small></label>
+    <textarea id="css" spellcheck="false" placeholder="In Style Spy press Copy as CSS, then paste here."></textarea>
+  </section>
+  <section class="view">
+    <p>A plain page with nothing but your pasted kit:</p>
+    <iframe id="preview" title="Plain page with the kit applied" sandbox></iframe>
+  </section>
+</main>
+<footer>Style Spy is a Chrome extension: it reads a site's colours (ranked by how much of the page they cover) and fonts, saves them as kits and exports CSS variables. This page runs entirely in your browser.</footer>
+<script src="examples.js"></script>
+<script>
+  const PAGE = `<header style="display:flex;justify-content:space-between;align-items:center;margin-bottom:48px"><strong>Acme</strong><nav><a href="#">Product</a> &nbsp; <a href="#">Pricing</a> &nbsp; <a href="#">Docs</a></nav></header>
+<h1>Ship the thing you meant to build</h1>
+<p style="max-width:56ch">This page has no CSS of its own. Its background, text colour, fonts, heading sizes, links and buttons all come from the kit you pasted on the left.</p>
+<p><button>Get started</button> &nbsp; <a href="#">See how it works</a></p>
+<h2 style="margin-top:48px">Why teams pick it</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px">
+  <div class="card"><h3>Fast</h3><p>Paste once and every page follows.</p></div>
+  <div class="card"><h3>Simple</h3><p>Plain CSS variables. No build step.</p></div>
+  <div class="card"><h3>Yours</h3><p>Edit any value and watch it change.</p></div>
+</div>`;
+  const css = document.getElementById("css");
+  const frame = document.getElementById("preview");
+  const draw = () => {
+    frame.srcdoc = `<!doctype html><html><head><meta charset="utf-8"><style>${css.value}\nbody{margin:0;padding:28px 36px} .card{border:1px solid rgb(127 127 127 / .2)}</style></head><body>${PAGE}</body></html>`;
+  };
+  css.addEventListener("input", draw);
+  const box = document.getElementById("examples");
+  Object.entries(window.EXAMPLES).forEach(([name, kit], i) => {
+    const b = document.createElement("button");
+    b.textContent = name;
+    b.setAttribute("aria-pressed", "false");
+    b.addEventListener("click", () => {
+      css.value = kit;
+      box.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      draw();
+    });
+    box.append(b);
+    if (i === 0) b.click();
+  });
+</script>
+</body>
+</html>

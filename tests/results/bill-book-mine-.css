@@ -1,0 +1,33 @@
+/* Style kit "Bill Book (mine)" from bill-book-jade.vercel.app, made with Style Spy on Fri Nov 13 2026 */
+:root {
+  --color-bg: #f4f3f1;
+  --color-surface: #ffffff;
+  --color-text: #1f1a17;
+  --color-accent: #b3261e;
+  --color-on-accent: #ffffff;
+  --color-1: #f4f3f1; /* 51% · background */
+  --color-2: #1f1a17; /* 19% · text */
+  --color-3: #ffffff; /* 18% · background */
+  --color-4: #b3261e; /* 6% · accent */
+  --color-5: #6d645d; /* 3% · text */
+  --color-6: #ddd7d0; /* 2% · border */
+  --color-7: #e4dfd9; /* 1% · border */
+  --color-8: #8f1d17; /* 0% · accent */
+  --font-heading: "Inter Tight Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: "Inter Tight Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-heading-weight: 600;
+  --font-body-weight: 600;
+  --text-base: 19px;
+  --text-h1: 28px;
+  --text-h3: 16px;
+  --radius: 12px;
+}
+
+/* Base styles that use the kit, so a plain page picks it up as soon as this is pasted in */
+body { background: var(--color-bg, #fff); color: var(--color-text, #111); font-family: var(--font-body); font-weight: var(--font-body-weight); font-size: var(--text-base); line-height: 1.6; }
+h1, h2, h3, h4 { font-family: var(--font-heading); font-weight: var(--font-heading-weight); line-height: 1.15; }
+h1 { font-size: var(--text-h1); }
+h3 { font-size: var(--text-h3); }
+a { color: var(--color-accent, inherit); }
+button, .button { background: var(--color-accent, var(--color-text)); color: var(--color-on-accent, #fff); border: 0; border-radius: var(--radius); padding: 0.65em 1.2em; font: inherit; font-weight: 600; cursor: pointer; }
+.card { background: var(--color-surface); border-radius: min(var(--radius), 16px); padding: 1.25rem; }

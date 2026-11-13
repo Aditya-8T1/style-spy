@@ -1,0 +1,35 @@
+/* Style kit "Linear" from linear.app, made with Style Spy on Fri Nov 13 2026 */
+:root {
+  --color-bg: #08090a;
+  --color-text: #d0d6e0;
+  --color-accent: #e4f222;
+  --color-on-accent: #111111;
+  --color-1: #08090a; /* 71% · background */
+  --color-2: #d0d6e0; /* 7% · text */
+  --color-3: #e4f222; /* 7% · accent */
+  --color-4: #8a8f98; /* 6% · text */
+  --color-5: #62666d; /* 2% · text */
+  --color-6: #f7f8f8; /* 2% · text */
+  --color-7: #23252a; /* 2% · border */
+  --color-8: #e5e5e6; /* 1% · border */
+  --color-9: #2e2e32; /* 1% · border */
+  --color-10: #f7bf8b; /* 1% · text */
+  --font-heading: "Inter Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: "Inter Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-heading-weight: 500;
+  --font-body-weight: 400;
+  --text-base: 16px;
+  --text-h1: 64px;
+  --text-h2: 40px;
+  --text-h3: 20px;
+  --radius: 9999px;
+}
+
+/* Base styles that use the kit, so a plain page picks it up as soon as this is pasted in */
+body { background: var(--color-bg, #fff); color: var(--color-text, #111); font-family: var(--font-body); font-weight: var(--font-body-weight); font-size: var(--text-base); line-height: 1.6; }
+h1, h2, h3, h4 { font-family: var(--font-heading); font-weight: var(--font-heading-weight); line-height: 1.15; }
+h1 { font-size: var(--text-h1); }
+h2 { font-size: var(--text-h2); }
+h3 { font-size: var(--text-h3); }
+a { color: var(--color-accent, inherit); }
+button, .button { background: var(--color-accent, var(--color-text)); color: var(--color-on-accent, #fff); border: 0; border-radius: var(--radius); padding: 0.65em 1.2em; font: inherit; font-weight: 600; cursor: pointer; }

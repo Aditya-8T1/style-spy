@@ -1,0 +1,27 @@
+/* Style kit "Hackernews" from news.ycombinator.com, made with Style Spy on Fri Nov 13 2026 */
+:root {
+  --color-bg: #f6f6ef;
+  --color-surface: #ffffff;
+  --color-text: #828282;
+  --color-accent: #ff6600;
+  --color-on-accent: #ffffff;
+  --color-1: #f6f6ef; /* 58% · background */
+  --color-2: #ffffff; /* 15% · background */
+  --color-3: #828282; /* 11% · text */
+  --color-4: #000000; /* 9% · text */
+  --color-5: #767676; /* 5% · border */
+  --color-6: #ff6600; /* 2% · background */
+  --font-heading: Verdana, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: Verdana, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-heading-weight: 700;
+  --font-body-weight: 400;
+  --text-base: 13px;
+  --radius: 8px;
+}
+
+/* Base styles that use the kit, so a plain page picks it up as soon as this is pasted in */
+body { background: var(--color-bg, #fff); color: var(--color-text, #111); font-family: var(--font-body); font-weight: var(--font-body-weight); font-size: var(--text-base); line-height: 1.6; }
+h1, h2, h3, h4 { font-family: var(--font-heading); font-weight: var(--font-heading-weight); line-height: 1.15; }
+a { color: var(--color-accent, inherit); }
+button, .button { background: var(--color-accent, var(--color-text)); color: var(--color-on-accent, #fff); border: 0; border-radius: var(--radius); padding: 0.65em 1.2em; font: inherit; font-weight: 600; cursor: pointer; }
+.card { background: var(--color-surface); border-radius: min(var(--radius), 16px); padding: 1.25rem; }
