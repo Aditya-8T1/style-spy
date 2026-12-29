@@ -51,3 +51,9 @@ site/             the kit tester page on Vercel
 tests/run.cjs     the automated checks; results in tests/results/
 REPORT.md         what was tested and how it did
 ```
+
+## Licence
+
+Copyright © 2026 Aditya Tomar. All rights reserved.
+
+This repository is public so the work can be viewed as part of my portfolio. It is not open source: please don't copy, reuse or resubmit it without my permission. Details are in [LICENSE](LICENSE). Third-party parts keep their own licences.
